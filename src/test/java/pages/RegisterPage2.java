@@ -1,30 +1,35 @@
 package pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.asserts.SoftAssert;
+import base.BasePage;
+import java.time.Duration;
 
-public class RegisterPage2 {
-    WebDriver driver;
+public class RegisterPage2 extends BasePage {
+
     SoftAssert softAssert = new SoftAssert();
     By usernameField = By.id("username");
     By passwordField = By.id("password");
     By confirmationField = By.name("confirmPassword");
     By registerBtn = By.cssSelector("button[type='submit']");
+    public RegisterPage2(WebDriver driver) {super(driver);}
 
-    public RegisterPage2(WebDriver driver) {
-        this.driver = driver;
-    }
+    public void insertusername(String username,
+                               String password,
+                               String confirmationField) {
 
-
-    public void insertusername(String username, String password, String confirmationField) {
-        this.driver.findElement(this.usernameField).sendKeys(new CharSequence[]{username});
-        this.driver.findElement(this.passwordField).sendKeys(new CharSequence[]{password});
-        this.driver.findElement(this.confirmationField).sendKeys(new CharSequence[]{confirmationField});
+        type(this.usernameField, username);
+        type(this.passwordField, password);
+        type(this.confirmationField, confirmationField);
     }
 
     public void registerationBtn() {
-        this.driver.findElement(this.registerBtn).click();
+        scrollAndClick(registerBtn);
     }
 
     public void CheckReg() {

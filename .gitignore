@@ -1,0 +1,18 @@
+# Maven build outputs
+/target/
+*.class
+
+# IDE/editor settings
+/.idea/
+*.iml
+/.vscode/
+.classpath
+.project
+.settings/
+
+# Local environment and logs
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store

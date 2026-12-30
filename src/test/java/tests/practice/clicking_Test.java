@@ -1,4 +1,4 @@
-package TestCases;
+package tests.practice;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.By;

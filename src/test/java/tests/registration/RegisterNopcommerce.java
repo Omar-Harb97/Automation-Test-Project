@@ -1,4 +1,6 @@
-package register_Testcases;
+package tests.registration;
+
+import support.TestData;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.WebDriver;
@@ -15,8 +17,6 @@ public class RegisterNopcommerce {
     WebDriver driver;
     WebDriverWait wait;
 
-    public RegisterNopcommerce(WebDriver driver) {
-    }
 
     @BeforeMethod
     public void setUp(){
@@ -33,9 +33,10 @@ public class RegisterNopcommerce {
         wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         pages.RegisterNopcommerce registerPage = new pages.RegisterNopcommerce(driver);
         registerPage.chooseGender("mail");
-        registerPage.insertName("omar","harb","oharb@gmail.com");
-        registerPage.insertCompany("NTG clarity");
-        registerPage.insertPass("Oharb123456","Oharb123456");
+        registerPage.insertName("Demo", "Tester", TestData.email());
+        registerPage.insertCompany("Demo Company");
+        String password = TestData.password();
+        registerPage.insertPass(password, password);
         registerPage.registerationBtn();
     }
 

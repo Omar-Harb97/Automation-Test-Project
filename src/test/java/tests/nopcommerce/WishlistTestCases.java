@@ -1,4 +1,4 @@
-package TestCases2;
+package tests.nopcommerce;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
