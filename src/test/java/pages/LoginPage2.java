@@ -2,32 +2,37 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.asserts.SoftAssert;
+import base.BasePage;
 
-public class LoginPage2 {
-    WebDriver driver;
+public class LoginPage2 extends BasePage {
     SoftAssert softAssert = new SoftAssert();
     By usernameField = By.id("username");
     By passwordField = By.name("password");
     By loginByn = By.name("submit-login");
 
-    public LoginPage2(WebDriver _driver) {this.driver = _driver;}
+    public LoginPage2(WebDriver driver) {super(driver);}
 
     public void ValidLogin2(String username, String password) {
-        this.driver.findElement(this.usernameField).sendKeys(new CharSequence[]{username});
-        this.driver.findElement(this.passwordField).sendKeys(new CharSequence[]{password});
+        type(usernameField, username);
+        type(passwordField, password);
     }
 
-    public void loginBtn2() {
-        this.driver.findElement(this.loginByn).click();
-    }
+    public void loginBtn2() {click(loginByn);}
+
+
+
+
     public void CheckLogin2() {
-        String actualUrl = this.driver.getCurrentUrl();
-        boolean isMesgDisplayed = this.driver.findElement(By.cssSelector("#flash")).isDisplayed();
-        this.softAssert.assertEquals(actualUrl, "https://practice.expandtesting.com/secure");
-        this.softAssert.assertEquals(isMesgDisplayed, true);
-        this.softAssert.assertTrue(isMesgDisplayed);
-        this.softAssert.assertAll();
+        String expectedUrl = "https://practice.expandtesting.com/secure";
+        wait.until(ExpectedConditions.urlToBe(expectedUrl));
+        String actualUrl = driver.getCurrentUrl();
+        boolean isMsgDisplayed = find(By.cssSelector("#flash")).isDisplayed();
+
+        softAssert.assertEquals(actualUrl, expectedUrl);
+        softAssert.assertTrue(isMsgDisplayed);
+        softAssert.assertAll();
     }
 
 
