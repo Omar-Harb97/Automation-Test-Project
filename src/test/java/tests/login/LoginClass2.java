@@ -1,4 +1,4 @@
-package login_Testcases;
+package tests.login;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.By;

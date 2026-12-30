@@ -1,4 +1,4 @@
-package login_Testcases;
+package tests.login;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.By;
@@ -57,7 +57,7 @@ public class LoginClass {
         softAssert = new SoftAssert();
         loginPage = new LoginPage(driver);
 
-        loginPage.insertInvalidEmail("invalid_username@Gmail.com", "invalid-password");
+        loginPage.insertInvalidEmail("invalid_demo_user", "invalid_demo_password");
         loginPage.loginBtn();
 
         String invalidLoginMsg = driver.findElement(

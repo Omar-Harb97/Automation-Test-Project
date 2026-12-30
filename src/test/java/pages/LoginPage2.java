@@ -6,7 +6,7 @@ import org.testng.asserts.SoftAssert;
 
 public class LoginPage2 {
     WebDriver driver;
-    SoftAssert softAssert;
+    SoftAssert softAssert = new SoftAssert();
     By usernameField = By.id("username");
     By passwordField = By.name("password");
     By loginByn = By.name("submit-login");
